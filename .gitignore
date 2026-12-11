@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Node / Angular
+node_modules/
+frontend/node_modules/
+frontend/.angular/
+frontend/dist/
+
+# Laravel / PHP
+backend/vendor/
+backend/ext/
+backend/.phpunit.result.cache
+backend/storage/*.key
+backend/storage/logs/*.log
+
+# Python
+ai-service/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Test output
+automation/artifacts/
+automation/reports/
+automation/screenshots/
+*.log
+
+# Reports and documentation (not for version control)
+rapport_final.pdf
+rapport_final.tex
+error.txt
+
+# Automation and docs directories
+automation/
+docs/
+
+# Local IDE and OS files
+.DS_Store
+.idea/
+.vscode/

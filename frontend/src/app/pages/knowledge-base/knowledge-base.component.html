@@ -1,0 +1,85 @@
+<header class="page-header">
+  <div>
+    <h1>Knowledge base</h1>
+    <p class="page-sub">Approved scope, runtime DOM, testing guidance, and examples used by AI generation.</p>
+  </div>
+  <div class="page-header-actions">
+    <button type="button" class="btn btn-secondary" (click)="load()" [disabled]="loading() || reingesting()">
+      <app-icon name="rotate-cw" />Refresh
+    </button>
+    <button type="button" class="btn btn-primary" (click)="reingest()" [disabled]="loading() || reingesting()">
+      <app-icon name="rotate-cw" />{{ reingesting() ? 'Re-ingesting & resetting…' : 'Re-ingest & reset AI' }}
+    </button>
+  </div>
+</header>
+
+@if (error()) {
+  <div class="notice notice-error" role="alert"><app-icon name="triangle-alert" />{{ error() }}</div>
+}
+
+@if (actionMessage()) {
+  <div class="notice notice-success" role="status"><app-icon name="circle-check" />{{ actionMessage() }}</div>
+}
+
+@if (loading()) {
+  <div class="card loading-card">Loading the live knowledge-base inventory…</div>
+} @else {
+  @if (data(); as kb) {
+  <section class="summary-grid" aria-label="Knowledge base summary">
+    <article class="card stat-card">
+      <div><span class="eyebrow">Source documents</span><strong>{{ kb.documents.length }}</strong><span>approved Markdown files</span></div>
+      <span class="stat-icon"><app-icon name="book-open" /></span>
+    </article>
+    <article class="card stat-card">
+      <div><span class="eyebrow">Indexed chunks</span><strong>{{ kb.index.chunks }}</strong><span>in ChromaDB</span></div>
+      <span class="stat-icon"><app-icon name="inbox" /></span>
+    </article>
+    <article class="card stat-card">
+      <div><span class="eyebrow">Knowledge areas</span><strong>{{ categoryCount() }}</strong><span>source categories</span></div>
+      <span class="stat-icon"><app-icon name="folder" /></span>
+    </article>
+  </section>
+
+  <section class="content-grid">
+    <article class="card source-card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Indexed sources</h2>
+          <p class="card-sub">Only these documents are available to the RAG pipeline.</p>
+        </div>
+        <span class="badge" [class.badge-success]="kb.index.status === 'ready'" [class.badge-warning]="kb.index.status !== 'ready'">
+          {{ kb.index.status === 'ready' ? 'Index ready' : 'Not indexed' }}
+        </span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="table" aria-label="Indexed knowledge-base sources">
+          <thead><tr><th>Source</th><th>Category</th><th>Chunks</th><th>Size</th></tr></thead>
+          <tbody>
+            @for (document of kb.documents; track document.source) {
+              <tr>
+                <td class="source-name"><app-icon name="book-open" size="sm" /><code>{{ document.source }}</code></td>
+                <td><span class="category-pill">{{ document.category }}</span></td>
+                <td>{{ document.chunks }}</td>
+                <td class="text-muted">{{ formatBytes(document.bytes) }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <aside class="card reset-card">
+      <span class="stat-icon reset-icon"><app-icon name="server" /></span>
+      <h2 class="card-title">AI reset</h2>
+      <p>Re-ingestion deletes stale vectors, indexes the current documents, and recreates the active RAG pipeline and Selenium code generator.</p>
+      <ul class="check-list">
+        <li><app-icon name="circle-check" size="sm" /><span>Current files become searchable</span></li>
+        <li><app-icon name="circle-check" size="sm" /><span>Deleted files stop influencing generation</span></li>
+        <li><app-icon name="circle-check" size="sm" /><span>No terminal restart required</span></li>
+      </ul>
+      <div class="reset-footer"><span>Last inventory refresh</span><strong>{{ lastUpdated() || 'never' }}</strong></div>
+    </aside>
+  </section>
+  }
+}
