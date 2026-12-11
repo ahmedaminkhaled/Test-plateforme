@@ -47,3 +47,10 @@ docs/
 .DS_Store
 .idea/
 .vscode/
+
+venv/
+node_modules/
+vendor/
+__pycache__/
+chroma_db/
+.env
