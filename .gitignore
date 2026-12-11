@@ -24,6 +24,9 @@ ai-service/.venv/
 .mypy_cache/
 .ruff_cache/
 
+# AI Service - ChromaDB vector database (large binary files)
+ai-service/data/chroma_db/
+
 # Test output
 automation/artifacts/
 automation/reports/
