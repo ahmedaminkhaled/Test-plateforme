@@ -18,6 +18,7 @@ backend/storage/logs/*.log
 
 # Python
 ai-service/.venv/
+ai-service/venv/
 **/__pycache__/
 *.py[cod]
 .pytest_cache/
